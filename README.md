@@ -1,6 +1,7 @@
 # Discord.ts-bot
 
 ## Created by [Edwin Jibaja](https://edwinjibaja.dev)
+
 #### Contributors: [@AIGIX](https://github.com/aigix)
 
 ## Sobre / About
@@ -212,19 +213,17 @@ En:
 ```ts
 import { SlashCommandBuilder } from 'discord.js';
 import {
-  CommandController,
-  CommandType,
+	CommandController,
+	CommandType,
 } from '@/modules/controllers/commands.js';
 
 export default new CommandController(CommandType.Slash)
-  .setData(
-    new SlashCommandBuilder()
-      .setName('ping')
-      .setDescription('Ping del bot'),
-  )
-  .setRun(async (interaction) => {
-    await interaction.reply({ content: 'Pong!' });
-  });
+	.setData(
+		new SlashCommandBuilder().setName('ping').setDescription('Ping del bot'),
+	)
+	.setRun(async (interaction) => {
+		await interaction.reply({ content: 'Pong!' });
+	});
 ```
 
 ### Prefix command
@@ -232,20 +231,20 @@ export default new CommandController(CommandType.Slash)
 ```ts
 import { ChannelType } from 'discord.js';
 import {
-  CommandController,
-  CommandType,
+	CommandController,
+	CommandType,
 } from '@/modules/controllers/commands.js';
 
 export default new CommandController(CommandType.Prefix)
-  .setData({
-    name: 'ping',
-    alias: [],
-    description: 'Ping del bot',
-  })
-  .setRun(async (message) => {
-    if (message.channel.type !== ChannelType.GuildText) return;
-    await message.reply({ content: 'Pong!' });
-  });
+	.setData({
+		name: 'ping',
+		alias: [],
+		description: 'Ping del bot',
+	})
+	.setRun(async (message) => {
+		if (message.channel.type !== ChannelType.GuildText) return;
+		await message.reply({ content: 'Pong!' });
+	});
 ```
 
 ### Event
@@ -254,7 +253,7 @@ export default new CommandController(CommandType.Prefix)
 import { EventController } from '@/modules/controllers/event.js';
 
 export default new EventController('clientReady', (client) => {
-  console.log(`${client.user.username} está listo.`);
+	console.log(`${client.user.username} está listo.`);
 });
 ```
 
